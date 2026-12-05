@@ -1,6 +1,6 @@
 #!/bin/sh
-# siboot for a-Shell or a-Shell mini (App Store). Paste into either and press Return:
-#   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
+# Jitstaller for a-Shell or a-Shell mini (App Store). Paste into either and press Return:
+#   curl -fsSL https://raw.githubusercontent.com/hajikhalti3-pixel/siboot/main/ashell/install.sh | sh
 # It installs siboot and opens it. BRANCH below is where it downloads from.
 #
 # Puts siboot (ashell/bin/siboot.zip, checked against SHA256 below) in
@@ -21,20 +21,20 @@
 # a-Shell and a-Shell mini name themselves in TERM_PROGRAM, as siboot reads it
 # (siboot/ashell.py). Pasted anywhere else (Open Minis, a computer), the line
 # installs nothing and says where siboot runs (as BariStore 1.3.0's does).
-SHA256=6f696923727d3318984f2ee0fa9cc7e740f0f5f236e7f9ae34a75fd1739b7abe
+SHA256=e8f8525018cac6977a9ea11df0f558b15e471977ce56044f06c6e71ef75d24a6
 VERSION=2.1.0
 BRANCH=main
 FILE=ashell/bin/siboot.zip
-BASES="${SIBOOT_BASE:-https://raw.githubusercontent.com/FrizzleM/siboot/$BRANCH https://cdn.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH https://fastly.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH https://gcore.jsdelivr.net/gh/FrizzleM/siboot@$BRANCH}"
+BASES="${SIBOOT_BASE:-https://raw.githubusercontent.com/hajikhalti3-pixel/siboot/$BRANCH https://cdn.jsdelivr.net/gh/hajikhalti3-pixel/siboot@$BRANCH https://fastly.jsdelivr.net/gh/hajikhalti3-pixel/siboot@$BRANCH https://gcore.jsdelivr.net/gh/hajikhalti3-pixel/siboot@$BRANCH}"
 
 DOCS="$HOME/Documents"
 WORK="$DOCS/.siboot/install"
 ok=1
 installed=0
 if [ "$TERM_PROGRAM" != "a-Shell" ]; then
-  echo "siboot runs in a-Shell or a-Shell mini, free on the"
+  echo "Jitstaller runs in a-Shell or a-Shell mini, free on the"
   echo "App Store. Open one of them and paste this line there:"
-  echo "  curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh"
+  echo "  curl -fsSL https://raw.githubusercontent.com/hajikhalti3-pixel/siboot/main/ashell/install.sh | sh"
   ok=0
 fi
 if [ "$ok" = 1 ]; then
@@ -72,9 +72,9 @@ if [ "$ok" = 1 ]; then
     '    version = update.place(path, want)' \
     '    with open(done, "w") as f:' \
     '        f.write(version)' \
-    '    print("siboot %s is installed." % version)' \
+    '    print("Jitstaller %s is installed." % version)' \
     > "$WORK/check.py"
-  echo "Downloading siboot $VERSION..."
+  echo "Downloading Jitstaller $VERSION..."
   # Each copy is checked, and the next host tried, by what check.py leaves
   # (the done file), not by exit statuses.
   for base in $BASES; do
@@ -86,10 +86,10 @@ if [ "$ok" = 1 ]; then
   done
   if [ -f "$WORK/done" ]; then
     installed=1
-    echo "Next time, just type siboot."
+    echo "Next time, just type jitstaller."
     echo ""
   else
-    echo "Couldn't download siboot. Check the internet"
+    echo "Couldn't download Jitstaller. Check the internet"
     echo "connection, wait a few minutes after an"
     echo "update, and paste the line again."
   fi
