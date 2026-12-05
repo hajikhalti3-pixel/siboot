@@ -1,5 +1,4 @@
-"""What the Install tab installs, as SideInstaller has it
-(`SideStoreDownloader.swift`): SideInstaller itself, SideStore,
+"""What the Install tab installs: Jitstaller itself, SideStore,
 LiveContainer + SideStore, Madeira and AltStore, each from where
 SideInstaller gets it, and an IPA of the user's (Custom).
 
@@ -40,26 +39,35 @@ SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM = (
 ALL = (SIDEINSTALLER, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM)
 STABLE, NIGHTLY = "stable", "nightly"
 
+# ---- Jitstaller, the app this build installs first (the slot SideInstaller had).
+# Change these four lines to match YOUR iOS app: the GitHub "owner/repo" whose
+# latest release carries the IPA, that IPA's file name, the bundle identifier
+# it is built with (before signing adds the team), and its URL scheme.
+JITSTALLER_REPO = "hajikhalti3-pixel/siboot"
+JITSTALLER_ASSET = "Jitstaller.ipa"
+JITSTALLER_BUNDLE_ID = "com.jitstaller.app"
+JITSTALLER_SCHEME = "jitstaller://"
+
 # Its full name, and what the Install button and the steps call it.
-NAMES = {SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer + SideStore",
+NAMES = {SIDEINSTALLER: "Jitstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer + SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom .ipa"}
 SHORT = dict(NAMES, **{LIVECONTAINER: "SS + LiveContainer"})
 # GitHub "owner/repo" each comes from, and the release asset for the builds
 # that name it the same every time.
 MADEIRA_REPO = "willfaust/Madeira"
-REPOS = {SIDEINSTALLER: "FrizzleM/SideInstaller", SIDESTORE: "SideStore/SideStore",
+REPOS = {SIDEINSTALLER: JITSTALLER_REPO, SIDESTORE: "SideStore/SideStore",
          LIVECONTAINER: "LiveContainer/LiveContainer", MADEIRA: MADEIRA_REPO}
-ASSETS = {SIDEINSTALLER: "SideInstaller.ipa", SIDESTORE: "SideStore.ipa",
+ASSETS = {SIDEINSTALLER: JITSTALLER_ASSET, SIDESTORE: "SideStore.ipa",
           LIVECONTAINER: "LiveContainer+SideStore.ipa"}
 # The bundle identifier each is published under, before signing appends the
 # team; the URL scheme that opens it, for the finished install's button.
-BUNDLE_IDS = {SIDEINSTALLER: "com.frizzlem.sideinstaller", SIDESTORE: "com.SideStore.SideStore",
+BUNDLE_IDS = {SIDEINSTALLER: JITSTALLER_BUNDLE_ID, SIDESTORE: "com.SideStore.SideStore",
               LIVECONTAINER: "com.kdt.livecontainer", MADEIRA: "com.willfaust.madeora",
               ALTSTORE: "com.rileytestut.AltStore"}
-URL_SCHEMES = {SIDEINSTALLER: "sideinstaller://", SIDESTORE: "sidestore://", LIVECONTAINER: "livecontainer://",
+URL_SCHEMES = {SIDEINSTALLER: JITSTALLER_SCHEME, SIDESTORE: "sidestore://", LIVECONTAINER: "livecontainer://",
                ALTSTORE: "altstore-classic://"}
 # The start of every file a build is kept under.
-STEMS = {SIDEINSTALLER: "SideInstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer+SideStore",
+STEMS = {SIDEINSTALLER: "Jitstaller", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer+SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom"}
 
 # LiveContainer's last nightly before its repository went (18 September
